@@ -1,14 +1,13 @@
-##### [(id=lamis-whitepaper   )  🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com)]
-
-### Whitepaper(2026 Edition) 
+[id=lamis-whitepaper    🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
 
 [![Licence](https://img.shields.io/badge/license-MIT-green)](LICENSE) 
 [![Python Version](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](#)
 
-
 ---
+# README
 
-# README/whitepaper 
+## whitepaper 
+
  **LAMIS** (Large Multimodal System), an open-source embodied AI framework developed by auraecosystem.
 
 ### Key Highlights
@@ -44,7 +43,8 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 ## 🧠 Core Technology
 
 LAMIS is **not just a speech recognition or vision system**. It is a **continuous multimodal cognition engine**.
-```shell
+
+```bash
 kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k auraecosystem/<modelhai> -v <VERSION> -m "Message"
 ```
 
@@ -71,10 +71,8 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
       <a href="https://arcprize.org/arc-agi/3">ARC-AGI-3</a>.
     </p>
   </div>
-
   <div style={{ flex: 1, textAlign: 'center' }}>
     <img src="https://mintcdn.com/arcprizefoundation/sx3SsV7kmM_q56IF/images/Ls20Human.gif?s=f6330dcb-fab5-4d4d-8270-98c27cbfb1df" alt="Human playing LS20" width="512" height="512" data-path="images/Ls20Human.gif" />
-
     <p>
       Can you build an agent to beat{' '}
       <a href="https://arcprize.org/tasks/ls20">this game</a>?
@@ -93,7 +91,7 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
 
 **Operational Loop:**
 
-```fsi
+```Md
 Observe → Interpret → Decide → Act → Continue
 
 ```
@@ -102,7 +100,7 @@ Observe → Interpret → Decide → Act → Continue
 
 ## 🏗 System Architecture
 
-```fsx
+```svg
 Audio In  ─┐
 ├──► LAMIS Multimodal Engine ───► Audio Out
 Vision In ─┘               │
@@ -139,13 +137,15 @@ Physical Actuation
 | Power | 12V Li-ion Battery |
 | Actuation | 12 Servos + Arm SDK |
 | Software Stack | Python 3.11, LAMIS Realtime, OpenAI Realtime API |
->
-```shell
+
+
+```bash
 kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k auraecosystem/<NOTEBOOK> -v <VERSION> -m "Message"
 ```
 
 
 ---
+
 <img width="1577" height="860" alt="image" src="https://github.com/user-attachments/assets/79af21bc-128a-440a-955c-c0c57b756d63" />
 
 
@@ -238,6 +238,7 @@ LAMIS is **embodied intelligence** — a leap beyond software into real-world au
 2. Unitree G1 SDK Reference  
 3. Intel RealSense D435i Technical Guide  
 4. Research on Human-Robot Interaction (HRI)
+   
 ```bash
 https://github.com/AnswerDotAI/fasthtml-example/tree/main/00_game_of_life
 cd 00_game_of_life
@@ -279,7 +280,7 @@ Who else is excited to see robots with a heart? Drop a ❤️ or tag a robotics 
 
 
 # paper 
-```bash
+```mkdn
 # Get paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
 
@@ -321,6 +322,7 @@ The system operates on a continuous, real-time cycle:
    * Dynamic image sampling intervals and JPEG quality adjustments.
    * Silence-aware audio throttling.
    * Conditional vision activation.
+
 ### 4. Hardware & Software Requirements
 | Component | Specification |
 |---|---|
@@ -336,8 +338,9 @@ Current development includes moving from a stable multimodal loop toward depth-a
 Here is a simple example of a **.dm** (Dream Maker) script for BYOND. It defines a basic world, a player mob with a health variable, and a custom command (verb) to check status:
 
 # Run this command:
+```bash
 gemini mcp add --transport http kaggle https://www.kaggle.com/mcp
-
+```
 # Or add this to your 
 ```json
 ~/.gemini/settings.json file:
@@ -418,8 +421,9 @@ mob
 ```
 
 # Run this command:
+```bash
 /mcp auth kaggle
-
+```
 # Or, for token authentication:
 ```json
 {
@@ -441,7 +445,7 @@ Assuming you want a consolidated technical summary and documentation guide for t
 ### 1. Core Framework Architecture
 
 **LAMIS** (Large Multimodal System) is an open-source embodied AI engine developed by **Aura Ecosystem**. It bridges cloud-based multimodal reasoning with physical robotic actuators.
-```
+```rdf
 $$\text{Observe} \longrightarrow \text{Interpret} \longrightarrow \text{Decide} \longrightarrow \text{Act} \longrightarrow \text{Continue}$$
 ```
 * **Perception:** Low-latency audio capture via omnidirectional USB microphones paired with periodic RGB-D frame ingestion via an Intel RealSense D435i camera.
@@ -510,7 +514,7 @@ Configure the Kaggle MCP endpoint to enable agentic competition workflows:
 
 Access paper metadata, semantic search, citation graphs, and BibTeX exports programmatically:
 
-```bash
+```bat
 # Fetch paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
 
