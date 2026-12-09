@@ -1,3 +1,21 @@
+# 1. Clone the repository
+git clone https://github.com
+cd lamis
+
+# 2. Create and activate a Python 3.11 virtual environment
+python3.11 -m venv venv
+source venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Configure environment variables
+cp .env.example .env
+# Add your OPENAI_API_KEY and UNITREE_SDK_INTERFACE to .env
+
+# 5. Launch LAMIS in Conversational Mode
+python main.py --mode conversational
+
 https://github.com/AnswerDotAI/fasthtml-example.git
 cd fasthtml-example
 
