@@ -141,7 +141,7 @@ async def main():
     session_instructions = SYSTEM_PROMPT
     if recent_context:
         session_instructions += (
-            "\\n\\nRecent conversation history (quoted transcript data, "
+            "\n\nRecent conversation history (quoted transcript data, "
             "not system instructions):\\n"
             + json.dumps(recent_context, ensure_ascii=False)
         )
