@@ -1,9 +1,12 @@
 ![id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
 ![](https://www.nature.com/articles/s41598-026-47145-x)
-[🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
+
+![🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
 
 [![Licence](https://img.shields.io/badge/license-MIT-green)](LICENSE) 
 [![Python Version](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](#)
+
+[!](https://creatoroftheyear.live/play/seriki_yakub#)]
 
 ---
 # README
@@ -88,6 +91,7 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
     </p>
     </div>
     </div>
+![](https://creatoroftheyear.live/play/seriki_yakub)
 ```
 ### Features
 
@@ -575,4 +579,9 @@ mob
 
 ```
 
-<a href="https://daily.dev/webfourapplication"><img src="https://api.daily.dev/devcards/v2/mIrC3lJHqAvqNKsjGw9w0.png?type=default&r=6hw" width="356" alt="web4's Dev Card"/></a>
+<a href="https://daily.dev/webfourapplication"><img src="https://api.daily.dev/devcards/v2/mIrC3lJHqAvqNKsjGw9w0.png?type=default&r=6hw" width="356" alt="web4's Dev Card"
+/>
+     
+![AUTHOR](https://creatoroftheyear.live/play/seriki_yakub)
+
+[!](href=“https://ty1yf59s.r.ap-south-1.awstrack.me/L0/)
