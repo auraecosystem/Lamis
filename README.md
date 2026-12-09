@@ -56,7 +56,6 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
       These work well for evaluating LLMs and AI reasoning systems. However, to evaluate frontier AI agent systems, we
       need new tools that measure:
     </p>
-```
     <ul>
       <li>Exploration</li>
       <li>Percept → Plan → Action</li>
@@ -64,22 +63,22 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
       <li>Goal Acquisition</li>
       <li>Alignment</li>
     </ul>
-
     <p>
       By building agents that can play ARC-AGI-3, you're directly contributing
       to the frontier of AI research. <br /><br /> Learn more about{' '}
       <a href="https://arcprize.org/arc-agi/3">ARC-AGI-3</a>.
     </p>
-  </div>
-  <div style={{ flex: 1, textAlign: 'center' }}>
+    </div>
+    <div style={{ flex: 1, textAlign: 'center' }}>
     <img src="https://mintcdn.com/arcprizefoundation/sx3SsV7kmM_q56IF/images/Ls20Human.gif?s=f6330dcb-fab5-4d4d-8270-98c27cbfb1df" alt="Human playing LS20" width="512" height="512" data-path="images/Ls20Human.gif" />
     <p>
       Can you build an agent to beat{' '}
       <a href="https://arcprize.org/tasks/ls20">this game</a>?
     </p>
-  </div>
-</div>
-### Features
+    </div>
+    </div>
+
+I ### Features
 
 - 🎙️ Streaming voice input & output
 - 🎥 Periodic visual context ingestion
@@ -445,8 +444,8 @@ Assuming you want a consolidated technical summary and documentation guide for t
 ### 1. Core Framework Architecture
 
 **LAMIS** (Large Multimodal System) is an open-source embodied AI engine developed by **Aura Ecosystem**. It bridges cloud-based multimodal reasoning with physical robotic actuators.
-```rdf
-$$\text{Observe} \longrightarrow \text{Interpret} \longrightarrow \text{Decide} \longrightarrow \text{Act} \longrightarrow \text{Continue}$$
+```dmg
+$$\text{Observe} \ \text{Interpret} \longrightarrow \text{Decide} \longrightarrow \text{Act} \longrightarrow \text{Continue}$$
 ```
 * **Perception:** Low-latency audio capture via omnidirectional USB microphones paired with periodic RGB-D frame ingestion via an Intel RealSense D435i camera.
 * **Cognition & Decision:** Bidirectional streaming audio and image context processing using OpenAI's Realtime API, using structured function calling to select physical action primitives.
@@ -514,7 +513,7 @@ Configure the Kaggle MCP endpoint to enable agentic competition workflows:
 
 Access paper metadata, semantic search, citation graphs, and BibTeX exports programmatically:
 
-```bat
+```mkdn
 # Fetch paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
 
