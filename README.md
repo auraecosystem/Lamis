@@ -367,7 +367,9 @@ Here is a simple example of a **.dm** (Dream Maker) script for BYOND. It defines
 # Run this command:
 ```bash
 gemini mcp add --transport http kaggle 
-https://rdcu.be/KK6tscKUhMQa
+gemini Mcp add —-transport http aurapaper
+cd https://rdcu.be/KK6tscKUhMQa
+cd https://www.nature.com/articles/s41598-026-47145-x#Figa
 ```
 # Or add this to your 
 
