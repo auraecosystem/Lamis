@@ -3,7 +3,7 @@
 # Usage:
 #   ./git-helper.sh backport <commit-sha> <target-branch>   # cherry-pick commit into target branch
 #   ./git-helper.sh batch-revert <sha1,sha2,...> <target-branch>
-#
+# 
 # Notes:
 # - Script requires git in PATH and you must run it inside a repo.
 # - It will NOT force-push automatically. It creates a temporary branch and leaves the repo in a safe state.
