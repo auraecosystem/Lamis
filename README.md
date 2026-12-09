@@ -1,5 +1,5 @@
 ![id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
-
+![](https://www.nature.com/articles/s41598-026-47145-x)
 [🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
 
 [![Licence](https://img.shields.io/badge/license-MIT-green)](LICENSE) 
