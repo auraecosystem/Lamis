@@ -5,6 +5,7 @@ policy can be unit-tested on ordinary CI runners.
 """
 from dataclasses import dataclass
 import json
+import math
 from typing import Collection
 
 
@@ -21,6 +22,8 @@ def parse_action_decision(
     minimum_confidence: float = 0.95,
 ) -> ActionDecision:
     """Parse one strict JSON decision; reject prose, ambiguity, and weak scores."""
+    if isinstance(minimum_confidence, bool) or not isinstance(minimum_confidence, (int, float)) or not math.isfinite(float(minimum_confidence)) or not 0.0 <= float(minimum_confidence) <= 1.0:
+        raise ValueError("minimum_confidence must be finite and between 0 and 1")
     if not isinstance(raw, str) or not raw.strip():
         raise ValueError("empty action decision")
     try:
