@@ -1,5 +1,5 @@
-import { Web4Event, EventCallback } from '../types';
-import { WebSocketProvider, WSProviderConfig } from './WebSocketProvider';
+import { Web4Event, EventCallback } from '../src/types';
+import { WebSocketProvider, WSProviderConfig } from '../src/web4/WebSocketProvider';
 
 export class Web4EventBinding {
   private provider: WebSocketProvider;
@@ -17,14 +17,14 @@ export class Web4EventBinding {
     await this.provider.connect();
   }
 
-  public subscribe<T = Record<string, unknown>>(channel: string, callback: EventCallback<T>): void {
+  public subscribe<T extends Record<string, unknown> = Record<string, unknown>>(channel: string, callback: EventCallback<T>): void {
     if (!this.subscriptions.has(channel)) {
       this.subscriptions.set(channel, new Set());
     }
     this.subscriptions.get(channel)!.add(callback as EventCallback);
   }
 
-  public async emit<T = Record<string, unknown>>(channel: string, payload: T): Promise<Web4Event<T>> {
+  public async emit<T extends Record<string, unknown> = Record<string, unknown>>(channel: string, payload: T): Promise<Web4Event<T>> {
     const event: Web4Event<T> = {
       id: crypto.randomUUID(),
       channel,

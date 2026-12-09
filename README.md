@@ -245,6 +245,26 @@ Embodied intelligence transforms human-robot interaction and sets the foundation
 
 ---
 
+## Persistent Contextual Memory (Phase 4 foundation)
+
+The conversational runtime now stores **text transcripts only** in a local SQLite database. Recent turns are loaded at startup and supplied as bounded conversation context; new user and assistant transcripts are appended as the session runs.
+
+Configure these optional environment variables:
+
+- `LAMIS_MEMORY_PATH`: database path (default: `~/.local/share/lamis/memory.sqlite3`).
+- `LAMIS_SESSION_ID`: memory namespace (default: `default`). Use a different value to isolate robots, users, or deployments.
+
+The store uses SQLite transactions, per-session isolation, a bounded context window, and restrictive database-file permissions where supported. It does **not** store camera frames, audio payloads, API credentials, or actuator commands. This is a durable local-memory foundation, not a GraphRAG implementation.
+
+Copy `.env.example` to `.env.local`, set `OPENAI_API_KEY`, then run:
+
+```bash
+python -m pip install -r requirements.txt
+python main.py --mode conversational
+```
+
+Only conversational mode is currently wired to the root CLI. Gesture actuation and autonomous visual-only operation still require hardware-specific validation before they should be presented as production-ready modes.
+
 # 📑 References
 
 1. OpenAI Realtime API Documentation  
@@ -586,3 +606,7 @@ mob
 ![AUTHOR](https://creatoroftheyear.live/play/seriki_yakub)
 
 [](href=“https://ty1yf59s.r.ap-south-1.awstrack.me/L0/)
+
+### Physical actuation safety
+
+The vision/arm controller is a separate hardware-dependent path. Physical arm actuation is **disabled by default**. The operator must explicitly set `LAMIS_ENABLE_ARM_ACTUATION=true` after checking the robot, SDK, emergency stop, and workspace. Without that opt-in, the vision controller runs analysis-only and refuses arm commands. This guard is a conservative default, not a substitute for independent hardware interlocks or a validated confidence-gating policy.

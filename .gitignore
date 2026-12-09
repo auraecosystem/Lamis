@@ -35,3 +35,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local persistent memory and runtime state
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+__pycache__/
+.pytest_cache/

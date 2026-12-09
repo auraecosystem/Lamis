@@ -1,4 +1,4 @@
-import { Web4EventBinding } from './web4/Web4EventBinding';
+import { Web4EventBinding } from './Web4EventBinding';
 
 async function main() {
   const web4 = new Web4EventBinding('lamis-node-01', {

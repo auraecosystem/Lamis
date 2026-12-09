@@ -7,6 +7,7 @@ Audio + Vision integration with OpenAI Realtime API
 import os
 from dotenv import load_dotenv
 
+load_dotenv(".env.local")
 load_dotenv()
 
 # ============================================================
@@ -65,3 +66,30 @@ SYSTEM_PROMPT_NAME = "G1_AUTONOMOUS_ARM_KR"  # Change to desired prompt from pro
 # - Audio output: $60/hour
 # - Images (360/hour @ 10sec): ~$1.25/hour
 # Total: ~$121.25/hour
+
+
+# ============================================================
+# Vision + actuator safety configuration
+# ============================================================
+def _env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+# Keep the chat-completions vision model separate from the Realtime model.
+OPENAI_VISION_MODEL = os.getenv("OPENAI_VISION_MODEL", "gpt-4o-mini")
+LOG_DIR = os.getenv("LAMIS_LOG_DIR", "logs")
+SAVE_IMAGES = _env_bool("LAMIS_SAVE_IMAGES", False)
+SAVE_RESPONSES = _env_bool("LAMIS_SAVE_RESPONSES", False)
+SEND_DEPTH_IMAGE = _env_bool("LAMIS_SEND_DEPTH_IMAGE", False)
+IMAGE_DETAIL = os.getenv("LAMIS_IMAGE_DETAIL", "low")
+MAX_TOKENS = int(os.getenv("LAMIS_VISION_MAX_TOKENS", "160"))
+TEMPERATURE = float(os.getenv("LAMIS_VISION_TEMPERATURE", "0.2"))
+ENABLE_TOKEN_TRACKING = _env_bool("LAMIS_ENABLE_TOKEN_TRACKING", True)
+LOG_CONSOLE = _env_bool("LAMIS_LOG_CONSOLE", True)
+
+# Physical motion is opt-in. Keep disabled until robot readiness and workspace
+# safety checks have been completed by an operator.
+ENABLE_ARM_ACTUATION = _env_bool("LAMIS_ENABLE_ARM_ACTUATION", False)

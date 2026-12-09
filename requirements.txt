@@ -1,6 +1,7 @@
-websockets
+websockets>=12,<14
 python-dotenv
 pyalsaaudio
 pyrealsense2
 opencv-python
 numpy
+openai

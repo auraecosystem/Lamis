@@ -209,7 +209,7 @@ class GPTRealsenseAnalyzer:
 
         try:
             response = await self.client.chat.completions.create(
-                model=config.OPENAI_MODEL,
+                model=config.OPENAI_VISION_MODEL,
                 messages=[{"role": "user", "content": content}],
                 max_tokens=config.MAX_TOKENS,
                 temperature=config.TEMPERATURE
@@ -245,6 +245,13 @@ class GPTRealsenseAnalyzer:
         VLM 응답을 받아 로봇 팔 동작을 실행 (Python 3.8 호환 버전)
         """
         cmd = action_command.strip().lower()
+
+        if not config.ENABLE_ARM_ACTUATION:
+            print("🛡 Arm actuation is disabled. Set LAMIS_ENABLE_ARM_ACTUATION=true only after verifying the robot and workspace.")
+            return
+        if self.arm_client is None:
+            print("🛡 Arm client is unavailable; refusing physical action.")
+            return
 
         if self.arm_is_busy:
             print(f"🤖 Arm is busy. Skipping new command: '{cmd}'")
@@ -352,7 +359,7 @@ class GPTRealsenseAnalyzer:
         print("\n" + "=" * 60)
         print("🦾 GPT VISION + G1 ARM CONTROLLER (Python 3.8 Compatible)")
         print("=" * 60)
-        print(f"  Model:         {config.OPENAI_MODEL}")
+        print(f"  Model:         {config.OPENAI_VISION_MODEL}")
         print(f"  Detail:        {config.IMAGE_DETAIL}")
         print(f"  Resolution:    {config.REALSENSE_WIDTH}x{config.REALSENSE_HEIGHT}")
         print(f"  Depth Image:   {'Enabled' if config.SEND_DEPTH_IMAGE else 'Disabled'}")
@@ -457,22 +464,18 @@ async def main():
 
     analyzer = GPTRealsenseAnalyzer(api_key)
 
-    # Arm 클라이언트 초기화
-    if not analyzer.init_arm_client():
-        return
-
-    # [중요] 로봇 준비 상태 확인
-    print("\n" + "=" * 60)
-    print("IMPORTANT: Robot must be in ready state!")
-    print("Use hand controller: L1+UP, then R2+X")
-    print("Or try: SELECT+Y to test if arm control works")
-    print("=" * 60)
-    
-    try:
-        input("Press Enter when robot is ready, or Ctrl+C to abort...")
-    except KeyboardInterrupt:
-        print("\nAborting...")
-        return
+    if config.ENABLE_ARM_ACTUATION:
+        # Physical actuation requires explicit operator opt-in.
+        if not analyzer.init_arm_client():
+            return
+        print("\nIMPORTANT: Verify the robot is in a clear, safe workspace.")
+        try:
+            input("Press Enter only after confirming robot readiness, or Ctrl+C to abort...")
+        except KeyboardInterrupt:
+            print("\nAborting...")
+            return
+    else:
+        print("🛡 Vision analysis only: arm actuation is disabled by default.")
 
     # 메인 루프 실행
     try:
