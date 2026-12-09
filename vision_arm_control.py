@@ -25,7 +25,7 @@ from unitree_sdk2py.core.channel import ChannelFactoryInitialize
 from unitree_sdk2py.g1.arm.g1_arm_action_client import G1ArmActionClient
 
 import config
-import prompts # 업데이트된 prompts.py를 임포트
+import prompts # updated prompts\nfrom lamis.robot_actions import parse_action_decision, action_is_enabled
 
 # Load environment variables
 load_dotenv()
@@ -240,7 +240,7 @@ class GPTRealsenseAnalyzer:
             }
 
 
-    async def execute_robot_action(self, action_command: str):
+    async def execute_robot_action(self, action_command: str, confidence: float, reason: str):
         """
         VLM 응답을 받아 로봇 팔 동작을 실행 (Python 3.8 호환 버전)
         """
@@ -249,6 +249,24 @@ class GPTRealsenseAnalyzer:
         if not config.ENABLE_ARM_ACTUATION:
             print("🛡 Arm actuation is disabled. Set LAMIS_ENABLE_ARM_ACTUATION=true only after verifying the robot and workspace.")
             return
+        if confidence < config.MIN_ACTION_CONFIDENCE:
+            print(f"🛡 Rejected '{cmd}': confidence {confidence:.3f} is below the configured threshold.")
+            return
+        if config.REQUIRE_ACTION_APPROVAL:
+            approval_prompt = (
+                f"\nRobot action request: {cmd} (confidence {confidence:.3f}).\n"
+                f"Reason: {reason}\n"
+                f"Type APPROVE {cmd} to authorize this single action: "
+            )
+            loop = asyncio.get_running_loop()
+            try:
+                approval = await loop.run_in_executor(None, input, approval_prompt)
+            except (EOFError, KeyboardInterrupt):
+                print("🛡 No operator approval available; refusing action.")
+                return
+            if approval.strip() != f"APPROVE {cmd}":
+                print("🛡 Operator did not approve this action; refusing.")
+                return
         if self.arm_client is None:
             print("🛡 Arm client is unavailable; refusing physical action.")
             return
@@ -399,9 +417,19 @@ class GPTRealsenseAnalyzer:
                 self.print_analysis(result, analysis_time_ms)
 
                 if result["success"]:
-                    action_command = result["analysis"].strip().lower()
-                    # execute_robot_action이 새 ARM_ACTIONS 맵을 사용
-                    await self.execute_robot_action(action_command)
+                    try:
+                        decision = parse_action_decision(
+                            result["analysis"],
+                            ARM_ACTIONS.keys(),
+                            minimum_confidence=config.MIN_ACTION_CONFIDENCE,
+                        )
+                    except ValueError as exc:
+                        print(f"🛡 Rejected untrusted vision decision: {exc}")
+                    else:
+                        if decision.action != "no_action":
+                            await self.execute_robot_action(
+                                decision.action, decision.confidence, decision.reason
+                            )
 
                 await asyncio.sleep(0.01) # 메인 루프가 CPU를 다 쓰지 않도록 잠시 대기
 
