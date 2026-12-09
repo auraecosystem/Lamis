@@ -27,6 +27,7 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 - Autonomous social interactions
 - Safety-first robotic actuation
 - Cost-optimized operation for sustained deployment
+
 - [run](f6330dcb-fab5-4d4d-8270-98c27cbfb1df)
 - 
 
@@ -46,6 +47,8 @@ LAMIS is **not just a speech recognition or vision system**. It is a **continuou
 
 ```bash
 kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k auraecosystem/<modelhai> -v <VERSION> -m "Message"
+
+kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k web4app/<web4app> -v <VERSION> -m "Message"
 ```
 
 ```index.html
@@ -77,8 +80,8 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
     </p>
     </div>
     </div>
-
-I ### Features
+```
+### Features
 
 - 🎙️ Streaming voice input & output
 - 🎥 Periodic visual context ingestion
@@ -90,14 +93,13 @@ I ### Features
 
 **Operational Loop:**
 
-```Md
+```Mdown
 Observe → Interpret → Decide → Act → Continue
-
 ```
 
 ---
 
-## 🏗 System Architecture
+#### 🏗 System Architecture
 
 ```svg
 Audio In  ─┐
@@ -111,7 +113,7 @@ Physical Actuation
 
 ```
 
-### Layer Breakdown
+##### Layer Breakdown
 
 | Layer | Function |
 |-------|---------|
@@ -123,7 +125,7 @@ Physical Actuation
 
 ---
 
-## 🖥 Hardware & Software Specifications
+###### 🖥 Hardware & Software Specifications
 
 | Component | Specification |
 |-----------|---------------|
@@ -137,7 +139,6 @@ Physical Actuation
 | Actuation | 12 Servos + Arm SDK |
 | Software Stack | Python 3.11, LAMIS Realtime, OpenAI Realtime API |
 
-
 ```bash
 kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k auraecosystem/<NOTEBOOK> -v <VERSION> -m "Message"
 ```
@@ -148,7 +149,7 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
 <img width="1577" height="860" alt="image" src="https://github.com/user-attachments/assets/79af21bc-128a-440a-955c-c0c57b756d63" />
 
 
-## 👁️ Modes of Operation
+# 👁️ Modes of Operation
 
 1️⃣ **Conversational Mode** – Voice-driven interaction with periodic visual awareness.  
 2️⃣ **Gesture Command Mode** – Voice triggers gestures with safe, automatic arm releases.  
@@ -178,7 +179,7 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
 <img width="1200" height="829" alt="image" src="https://github.com/user-attachments/assets/495feb68-a566-4959-8c87-3f041df96628" />
 
 
-## 🛡 Safety Principles
+### 🛡 Safety Principles
 
 - High-confidence gesture execution only
 - Automatic arm release mechanism
@@ -200,7 +201,7 @@ If •
 
 ---
 
-## 🔮 Product Roadmap
+#### 🔮 Product Roadmap
 
 | Phase | Milestone |
 |-------|-----------|
@@ -212,7 +213,7 @@ If •
 
 ---
 
-## 🎯 Target Audience
+##### 🎯 Target Audience
 
 - Robotics startups & AI integrators  
 - Academic research labs  
@@ -221,17 +222,17 @@ If •
 
 ---
 
-## 🚀 Positioning Statement
+###### 🚀 Positioning Statement
 
 LAMIS is **not a chatbot**.  
 
 LAMIS is **embodied intelligence** — a leap beyond software into real-world autonomous presence.  
 
-> Embodied intelligence transforms human-robot interaction and sets the foundation for future multimodal AI ecosystems.
+Embodied intelligence transforms human-robot interaction and sets the foundation for future multimodal AI ecosystems.
 
 ---
 
-## 📑 References
+# 📑 References
 
 1. OpenAI Realtime API Documentation  
 2. Unitree G1 SDK Reference  
@@ -278,7 +279,7 @@ If you’ve ever wished robots could be kinder, more aware, and genuinely intera
 Who else is excited to see robots with a heart? Drop a ❤️ or tag a robotics friend! 🚀
 
 
-# paper 
+### paper 
 ```mkdn
 # Get paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
@@ -301,35 +302,55 @@ curl "https://arxiv.gg/api/v1/papers/1706.03762/graph"
 # Export as BibTeX
 curl "https://arxiv.gg/api/v1/papers/1706.03762/export/bibtex"
 ```
-## Deep Dive into the LAMIS Architecture & Features
+
+# Deep Dive into the LAMIS 
+
+## Architecture & Features
+
 LAMIS (*Large Multimodal System*) goes beyond standard software chatbots by serving as a **continuous multimodal cognition engine** for hardware.
+
 ### 1. Operational Loop
-The system operates on a continuous, real-time cycle:
+
+The system operates on a continuous, 
+real-time cycle:
+
 ```dm
 \text{Observe} \longrightarrow \text{Interpret} \longrightarrow \text{Decide} \longrightarrow \text{Act} \longrightarrow \text{Continue}
 ```
- * **Observe & Interpret:** Captures real-time streaming audio via USB microphone and periodic visual frames via an Intel RealSense D435i depth camera.
+* **Observe & Interpret:** 
+
+Captures real-time streaming audio via USB microphone and periodic visual frames via an Intel RealSense D435i depth camera.
+
  * **Decide:** Processes inputs using the OpenAI Realtime API for conversational intelligence alongside function-calling for gesture classification.
+
  * **Act:** Executes physical movements using the Unitree G1 Arm SDK.
-### 2. Operational Modes
- 1. **Conversational Mode:** Voice-driven interaction paired with dynamic visual awareness.
+
+# Operational Modes
+
+1. * **Conversational Mode:** Voice-driven interaction paired with dynamic visual awareness.
  2. **Gesture Command Mode:** Voice inputs trigger specific physical gestures, featuring automatic arm release mechanisms for safety.
  3. **Autonomous Social Mode:** Fully visual gesture recognition that triggers responses without needing voice commands, using confidence thresholds before actuating.
 ### 3. Safety & Cost Optimization
  * **Safety Principles:** Built on a *"Safety > Aesthetics"* philosophy. It uses high-confidence gesture execution only, automatic arm releases, and echo-isolated USB audio to prevent accidental movement.
- * **Cost Efficiency:** Running real-time multimodal models continuously can cost around **$120/hour**. To optimize this, LAMIS uses:
+ * **Cost Efficiency:** Running real-time multimodal models continuously can cost around **$120/hour**. To optimize this,
+   
+## LAMIS uses:
+
    * Dynamic image sampling intervals and JPEG quality adjustments.
    * Silence-aware audio throttling.
    * Conditional vision activation.
 
 ### 4. Hardware & Software Requirements
+
 | Component | Specification |
 |---|---|
-| **Robot Base** | Unitree G1 Quadruped |
+| **Robot Base** |Unitree G1 Quadruped |
 | **Compute** | Intel i7-12700H / Jetson Orin with RTX 3070 / Orin GPU |
 | **Sensors** | Intel RealSense D435i, USB Omnidirectional Mic |
 | **Software** | Python 3.11, OpenAI Realtime API, Unitree G1 Arm SDK |
+
 ### 5. Roadmap
+
 Current development includes moving from a stable multimodal loop toward depth-aware spatial reasoning, persistent contextual memory, and multi-robot fleet coordination.
 
 # RESOURCES
@@ -338,11 +359,12 @@ Here is a simple example of a **.dm** (Dream Maker) script for BYOND. It defines
 
 # Run this command:
 ```bash
-gemini mcp add --transport http kaggle https://www.kaggle.com/mcp
+gemini mcp add --transport http kaggle 
 ```
 # Or add this to your 
-```json
-~/.gemini/settings.json file:
+
+
+```~/.kaggle/settings.jsonld file:
 {
     "mcpServers": {
         "kaggle": {
@@ -350,15 +372,11 @@ gemini mcp add --transport http kaggle https://www.kaggle.com/mcp
         }
     }
 }
-```
-
-```dm
-// Define global world settings
+// Define global world setting
 world
     fps = 30
     view = 6
     turf = /turf/floor
-
 // Define basic environment turfs
 turf
     floor
@@ -518,10 +536,10 @@ Access paper metadata, semantic search, citation graphs, and BibTeX exports prog
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
 
 # Semantic search across research papers
-curl "https://arxiv.gg/api/v1/search/semantic?q=embodied+multimodal+robotics&limit=10"
+curl "https://arxiv.gg/api/v1/search?qsemantic=embodied+multimodal+robotics&limit=10"
 
 # Citation graph retrieval
-curl "https://arxiv.gg/api/v1/papers/1706.03762/graph"
+curl "https://arxiv.org/api/v1/papers/1706.03762/graph"
 
 ```
 
@@ -529,7 +547,7 @@ curl "https://arxiv.gg/api/v1/papers/1706.03762/graph"
 
 For simulated world environments, the Dream Maker engine relies on strict tab indentation, object hierarchies, and console output streaming:
 
-```dm
+```dmi
 world
     fps = 30
     view = 6
