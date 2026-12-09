@@ -1,12 +1,12 @@
-![id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
+[id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
 ![](https://www.nature.com/articles/s41598-026-47145-x)
 
-![🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
+[🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
 
 [![Licence](https://img.shields.io/badge/license-MIT-green)](LICENSE) 
 [![Python Version](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](#)
 
-[!](https://creatoroftheyear.live/play/seriki_yakub#)]
+[](https://creatoroftheyear.live/play/seriki_yakub#)]
 
 ---
 # README
@@ -49,7 +49,7 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 
 ---
 
-![](https://www.nature.com/articles/s41598-026-47145-x)
+[](https://www.nature.com/articles/s41598-026-47145-x)
 
 [🧠](https://www.jotform.com/share/ODQ3NE41R1ZScFJrSU5Nc29PVWg4VThIb1dFckdDZlZUaEJuS09aeFJOdkNoQ3c2ODVJUGRaeHVrTm9uV1RtUWhENW01RVVaWGMwTnA0NEVXQkg4bWFjb2FKcTQ4L0lPc0xDSEZQVVJVSm5QSkw4enQ4eEFZNFM1bW9BY1pvNFI=)
 
@@ -92,7 +92,7 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
     </p>
     </div>
     </div>
-![](https://creatoroftheyear.live/play/seriki_yakub)
+    [!](https://creatoroftheyear.live/play/seriki_yakub)
 ```
 ### Features
 
@@ -585,4 +585,4 @@ mob
      
 ![AUTHOR](https://creatoroftheyear.live/play/seriki_yakub)
 
-[!](href=“https://ty1yf59s.r.ap-south-1.awstrack.me/L0/)
+[](href=“https://ty1yf59s.r.ap-south-1.awstrack.me/L0/)
