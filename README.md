@@ -606,3 +606,7 @@ mob
 ![AUTHOR](https://creatoroftheyear.live/play/seriki_yakub)
 
 [](href=“https://ty1yf59s.r.ap-south-1.awstrack.me/L0/)
+
+### Physical actuation safety
+
+The vision/arm controller is a separate hardware-dependent path. Physical arm actuation is **disabled by default**. The operator must explicitly set `LAMIS_ENABLE_ARM_ACTUATION=true` after checking the robot, SDK, emergency stop, and workspace. Without that opt-in, the vision controller runs analysis-only and refuses arm commands. This guard is a conservative default, not a substitute for independent hardware interlocks or a validated confidence-gating policy.
