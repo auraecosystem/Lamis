@@ -93,3 +93,8 @@ LOG_CONSOLE = _env_bool("LAMIS_LOG_CONSOLE", True)
 # Physical motion is opt-in. Keep disabled until robot readiness and workspace
 # safety checks have been completed by an operator.
 ENABLE_ARM_ACTUATION = _env_bool("LAMIS_ENABLE_ARM_ACTUATION", False)
+
+
+# Robot action decision policy. Physical movement remains disabled by default.
+MIN_ACTION_CONFIDENCE = float(os.getenv("LAMIS_MIN_ACTION_CONFIDENCE", "0.95"))
+REQUIRE_ACTION_APPROVAL = _env_bool("LAMIS_REQUIRE_ACTION_APPROVAL", True)

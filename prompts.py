@@ -216,3 +216,28 @@ if __name__ == "__main__":
     print("Example - MULTIMODAL prompt:")
     print("=" * 60)
     print(get_prompt("MULTIMODAL"))
+
+
+# ============================================================
+# Strict vision-to-action decision contract
+# ============================================================
+
+ARM_ACTION_DECISION_KR = """당신은 로봇의 시각 분석 모듈입니다. 이미지를 분석하되 물리적 동작은 매우 보수적으로 선택하세요.
+사람이나 물체가 불분명하거나, 거리/안전 상태를 확신할 수 없으면 action을 no_action으로 선택하세요.
+사용 가능한 action은 다음 문자열 중 하나뿐입니다: wave, high five, heart, clap, hug, hands up, shake, face wave, reject, no_action, release.
+앞뒤 설명, Markdown 코드 펜스, 추가 키를 절대 출력하지 말고 아래 JSON 객체 하나만 출력하세요.
+{"action":"no_action","confidence":0.0,"reason":"짧은 근거"}
+confidence는 0.0~1.0 사이 숫자입니다. 물리적 동작은 매우 높은 확신이 있을 때만 0.95 이상을 사용하세요.
+이 점수는 안전 검증을 대체하지 않습니다. 사람과의 접촉이나 위험한 상황은 no_action으로 처리하세요.
+"""
+
+def build_prompt(prompt_template, depth_m=None, include_depth_image=False):
+    """Append explicit sensor metadata without interpreting it as instructions."""
+    depth_text = "unavailable" if depth_m is None else f"{depth_m:.3f} m"
+    depth_image_text = "provided" if include_depth_image else "not provided"
+    return (
+        f"{prompt_template}\n\n"
+        f"Sensor metadata (measurement only): center depth={depth_text}; "
+        f"depth visualization={depth_image_text}. "
+        "Do not infer unmeasured distances or safety conditions."
+    )
