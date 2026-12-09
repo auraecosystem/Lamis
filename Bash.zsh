@@ -58,3 +58,15 @@ git add requirements.txt .github/workflows/notebook-ci.yml
 git commit -m "Add requirements.txt and notebook CI (execute notebook via nbconvert)"
 git push origin add/requirements-and-notebook-ci
 # then open a PR on GitHub from this branch to main
+kaggle competitions submit \
+  -c arc-prize-2026-arc-agi-3 \
+  -f submission.parquet \
+  -k auraecosystem/arc-agi-3-agent \
+  -v 1 \
+  -m "Online transition-model exploration agent"
+kaggle competitions submit \
+  -c arc-prize-2026-arc-agi-3 \
+  -f submission.parquet \
+  -k auraecosystem/arc-agi-3-agent \
+  -v 1 \
+  -m "Online transition-model exploration agent"
