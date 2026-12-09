@@ -36,6 +36,12 @@ class ActionDecisionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "number"):
             parse_action_decision(raw, ALLOWED)
 
+    def test_rejects_invalid_confidence_threshold(self):
+        raw = json.dumps({"action": "wave", "confidence": 1.0, "reason": "Greeting"})
+        for threshold in (float("nan"), float("inf"), -0.1, 1.1):
+            with self.subTest(threshold=threshold), self.assertRaises(ValueError):
+                parse_action_decision(raw, ALLOWED, minimum_confidence=threshold)
+
     def test_no_action_does_not_require_high_confidence(self):
         raw = json.dumps({"action": "no_action", "confidence": 0.2, "reason": "Unclear scene"})
         self.assertEqual(parse_action_decision(raw, ALLOWED).action, "no_action")
