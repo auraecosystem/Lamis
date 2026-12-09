@@ -1,5 +1,4 @@
-[id="lamis-whitepaper" 🤖 LAMIS — LARGE MULTIMODAL SYSTEM
-](https://gemini.google.com/)
+##### [(id=lamis-whitepaper   )  🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com)]
 
 ### Whitepaper(2026 Edition) 
 
@@ -190,8 +189,8 @@ kaggle competitions submit -c arc-prize-2026-arc-agi-3 -f submission.parquet -k 
 **Motto:** Safety > Aesthetics
 
 ---
-
-<img width="1024" height="948" alt="image" src="https://github.com/user-attachments/assets/d0d19daa-c3c1-40e7-9fc1-d51a410c989c" />
+If •
+<img width="1024" height="948" alt="image" src="https://github.com/user-attachments/assets/d0d19daa-c3c1-40e7-9fc1-d51a410c989c"/>
 
 ## 🧩 Strategic Applications
 
@@ -339,7 +338,9 @@ Here is a simple example of a **.dm** (Dream Maker) script for BYOND. It defines
 # Run this command:
 gemini mcp add --transport http kaggle https://www.kaggle.com/mcp
 
-# Or add this to your ~/.gemini/settings.json file:
+# Or add this to your 
+```json
+~/.gemini/settings.json file:
 {
     "mcpServers": {
         "kaggle": {
@@ -347,6 +348,8 @@ gemini mcp add --transport http kaggle https://www.kaggle.com/mcp
         }
     }
 }
+```
+
 ```dm
 // Define global world settings
 world
@@ -385,15 +388,21 @@ mob
         src << "Welcome to the world!"
 
 ```
+
 ### Key DM Syntax Concepts:
+
  * **Indentation:** BYOND relies strictly on tab indentation to define block scope and object hierarchies (world, turf, mob, var, verb).
+ 
  * **Tree Structure:** Objects inherit pathing like /turf/floor or /mob/player.
- * **Output Operator (<<):** Used to send text messages directly to a player's client console (e.g., src << "Text").
 
-   # Run this command:
+ * **Output Operator (<<):** Used to send text messages directly to your a player's client console (e.g., src << "Text").
+
+# Run this command:
+```bash
 /mcp auth kaggle
-
+```
 # Or, for token authentication:
+
 ```.gemini/settings.json
 {
     "mcpServers": {
@@ -412,6 +421,7 @@ mob
 /mcp auth kaggle
 
 # Or, for token authentication:
+```json
 {
     "mcpServers": {
         "kaggle": {
@@ -423,7 +433,7 @@ mob
         }
     },
 }
-    
+```    
 Assuming you want a consolidated technical summary and documentation guide for the updated **LAMIS** whitepaper and its associated developer tools:
 
 ---
@@ -431,9 +441,9 @@ Assuming you want a consolidated technical summary and documentation guide for t
 ### 1. Core Framework Architecture
 
 **LAMIS** (Large Multimodal System) is an open-source embodied AI engine developed by **Aura Ecosystem**. It bridges cloud-based multimodal reasoning with physical robotic actuators.
-
+```
 $$\text{Observe} \longrightarrow \text{Interpret} \longrightarrow \text{Decide} \longrightarrow \text{Act} \longrightarrow \text{Continue}$$
-
+```
 * **Perception:** Low-latency audio capture via omnidirectional USB microphones paired with periodic RGB-D frame ingestion via an Intel RealSense D435i camera.
 * **Cognition & Decision:** Bidirectional streaming audio and image context processing using OpenAI's Realtime API, using structured function calling to select physical action primitives.
 * **Actuation:** Motor control executed through the Unitree G1 Arm SDK with automatic arm-release safety mechanisms.
@@ -531,4 +541,5 @@ mob
         src << "Your current HP is [hp]/[max_hp]."
 
 ```
+
 <a href="https://daily.dev/webfourapplication"><img src="https://api.daily.dev/devcards/v2/mIrC3lJHqAvqNKsjGw9w0.png?type=default&r=6hw" width="356" alt="web4's Dev Card"/></a>
