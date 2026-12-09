@@ -1,0 +1,1 @@
+"""LAMIS application package."""
