@@ -28,8 +28,9 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 - Safety-first robotic actuation
 - Cost-optimized operation for sustained deployment
 
-- [run](f6330dcb-fab5-4d4d-8270-98c27cbfb1df)
-- 
+- [f6330dcb-fab5-4d4d-8270-98c27cbfb1df](https://rdcu.be/KK6tscKUhMQa)
+
+![](https://www.nature.com/articles/s41598-026-47145-x)
 
 ---
 
@@ -39,9 +40,14 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 
 **Mission:** Deliver a scalable system for robotics startups, research labs, and AI integrators that combines **voice, vision, and action** in a seamless, safe, and interactive loop.
 
+[paperweb/gpu](https://www.nature.com/articles/s41598-026-47145-x)
+
 ---
 
-## 🧠 Core Technology
+[!](https://www.nature.com/articles/s41598-026-47145-x)
+
+## 🧠
+[ Core Technology](https://www.nature.com/articles/s41598-026-47145-x)
 
 LAMIS is **not just a speech recognition or vision system**. It is a **continuous multimodal cognition engine**.
 
@@ -250,8 +256,8 @@ cd 00_game_of_life
 - [LAMIS Repository](#)  
 - [Unitree G1 Official](https://www.unitree.com/)  
 - [Intel RealSense](https://www.intelrealsense.com/)  
-  [LASMI](https://fastht.ml)
-[lasmi website](#)
+  [LASMI]([https://fastht.ml](https://www.nature.com/articles/s41598-026-47145-x#Figa))
+[lamis website](https://www.nature.com/articles/s41598-026-47145-x#Figa#)
 ---
 
 *© 2026 LAMIS — Large Multimodal System. All Rights Reserved.*
@@ -283,7 +289,8 @@ Who else is excited to see robots with a heart? Drop a ❤️ or tag a robotics 
 ```mkdn
 # Get paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
-
+curl”https://www.nature.com/articles/s41598-026-47145-x#Figa”
+curl “https://rdcu.be/KK6tscKUhMQa”
 # Search papers (keyword)
 curl "https://arxiv.gg/api/v1/search?q=transformer&limit=10"
 
@@ -291,7 +298,7 @@ curl "https://arxiv.gg/api/v1/search?q=transformer&limit=10"
 curl "https://arxiv.gg/api/v1/search/semantic?q=attention+mechanism&limit=10"
 
 # Fetch paper with embedding generation
-curl -X POST "https://arxiv.gg/api/v1/papers/2301.00001/fetch?embedding=true"
+curl -X POST "[https://arxiv.gg](https://rdcu.be/KK6tscKUhMQa/api/v1/papers/2301.00001/fetch?embedding=true")
 
 # Generate embedding for a paper
 curl -X POST "https://arxiv.gg/api/v1/papers/1706.03762/embeddings"
@@ -360,6 +367,7 @@ Here is a simple example of a **.dm** (Dream Maker) script for BYOND. It defines
 # Run this command:
 ```bash
 gemini mcp add --transport http kaggle 
+https://rdcu.be/KK6tscKUhMQa
 ```
 # Or add this to your 
 
@@ -534,10 +542,10 @@ Access paper metadata, semantic search, citation graphs, and BibTeX exports prog
 ```mkdn
 # Fetch paper metadata
 curl "https://arxiv.gg/api/v1/papers/1706.03762"
-
+curl “https://www.nature.com/articles/s41598-026-47145-x“
 # Semantic search across research papers
 curl "https://arxiv.gg/api/v1/search?qsemantic=embodied+multimodal+robotics&limit=10"
-
+curl “https://www.nature.com/articles/s41598-026-47145-x#Figa“
 # Citation graph retrieval
 curl "https://arxiv.org/api/v1/papers/1706.03762/graph"
 
