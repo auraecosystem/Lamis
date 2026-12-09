@@ -49,9 +49,10 @@ LAMIS (Large Multimodal System) is an advanced AI framework that **empowers phys
 
 ---
 
-[!](https://www.nature.com/articles/s41598-026-47145-x)
+![](https://www.nature.com/articles/s41598-026-47145-x)
 
-## 🧠
+[🧠](https://www.jotform.com/share/ODQ3NE41R1ZScFJrSU5Nc29PVWg4VThIb1dFckdDZlZUaEJuS09aeFJOdkNoQ3c2ODVJUGRaeHVrTm9uV1RtUWhENW01RVVaWGMwTnA0NEVXQkg4bWFjb2FKcTQ4L0lPc0xDSEZQVVJVSm5QSkw4enQ4eEFZNFM1bW9BY1pvNFI=)
+
 [ Core Technology](https://www.nature.com/articles/s41598-026-47145-x)
 
 LAMIS is **not just a speech recognition or vision system**. It is a **continuous multimodal cognition engine**.
