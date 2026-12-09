@@ -128,7 +128,7 @@ class SQLiteMemoryStore:
     ) -> list[dict[str, Any]]:
         if not isinstance(limit, int) or limit < 1 or limit > 500:
             raise ValueError("limit must be an integer between 1 and 500")
-        with self._connect() as connection:
+        with self._connection() as connection:
             rows = connection.execute(
                 """
                 SELECT role, content, metadata_json, created_at
@@ -156,7 +156,7 @@ class SQLiteMemoryStore:
 
     def clear(self, session_id: str) -> None:
         """Delete all stored turns for one session."""
-        with self._connect() as connection:
+        with self._connection() as connection:
             connection.execute(
                 "DELETE FROM conversations WHERE session_id = ?",
                 (session_id,),
