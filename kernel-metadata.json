@@ -1,0 +1,16 @@
+{
+  "id": "auraecosystem/arc-agi-3-agent",
+  "title": "ARC-AGI-3 Object-Centric Frontier Agent",
+  "code_file": "arc_agi_3_submission.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": [
+    "arc-prize-2026-arc-agi-3"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": []
+}
