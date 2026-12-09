@@ -1,4 +1,6 @@
-[id=lamis-whitepaper    🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
+![id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
+
+[🤖 LAMIS — LARGE MULTIMODAL SYSTEM](https://gemini.google.com/Whitepaper-2026-Edition)]
 
 [![Licence](https://img.shields.io/badge/license-MIT-green)](LICENSE) 
 [![Python Version](https://img.shields.io/badge/python-3.11-blue)](https://www.python.org/) [![Build Status](https://img.shields.io/badge/build-passing-brightgreen)](#)
