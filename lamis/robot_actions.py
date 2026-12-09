@@ -56,8 +56,9 @@ def parse_action_decision(
     if action != "no_action" and confidence < minimum_confidence:
         raise ValueError("confidence is below the configured action threshold")
 
-    if not isinstance(reason, str) or not reason.strip() or len(reason) > 300:
-        raise ValueError("reason must be a non-empty string of at most 300 characters")
+    if (not isinstance(reason, str) or not reason.strip() or len(reason) > 300
+            or any(ord(char) < 32 or ord(char) == 127 for char in reason)):
+        raise ValueError("reason must be printable text of at most 300 characters")
 
     return ActionDecision(action=action, confidence=confidence, reason=reason.strip())
 
