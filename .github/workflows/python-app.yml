@@ -20,7 +20,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile Python entry points and memory package
-        run: python -m compileall -q lamis main.py realtime_multimodal.py
+      - name: Install minimal configuration dependency
+        run: python -m pip install python-dotenv
+      - name: Compile Python entry points and runtime modules
+        run: python -m compileall -q lamis main.py config.py prompts.py realtime_multimodal.py vision_arm_control.py
       - name: Run standard-library unit tests
         run: python -m unittest discover -s tests -v
