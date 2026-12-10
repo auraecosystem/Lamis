@@ -1,3 +1,16 @@
+# LAMIS — Large Multimodal System
+
+> **Explore the LAMIS NOTEBOOK:** research, discoveries, architecture, capabilities, memory setup, testing, developer guides, images, and an interactive safe playground.
+
+- 🌐 [Official project website](https://auraecosystem.github.io/Lamis/)
+- 📓 [Open the LAMIS NOTEBOOK](https://auraecosystem.github.io/Lamis/notebook/)
+- 🧪 [Try the interactive playground](https://auraecosystem.github.io/Lamis/notebook/playground/)
+- 📚 [Read the full technical Notebook](docs/NOTEBOOK.md)
+
+The Notebook labels implemented code, prototypes, unverified hardware paths, and planned work separately. The playground is a browser-only simulation and cannot operate a robot.
+
+---
+
 [id=lamis-whitepaper](https://www.nature.com/articles/s41598-026-47145-x)
 ![](https://www.nature.com/articles/s41598-026-47145-x)
 
