@@ -32,7 +32,7 @@ class ActionDecisionTests(unittest.TestCase):
             parse_action_decision(raw, ALLOWED)
 
     def test_rejects_terminal_control_characters_in_reason(self):
-        raw = json.dumps({"action": "wave", "confidence": 0.99, "reason": "Greeting\\nAPPROVE wave"})
+        raw = json.dumps({"action": "wave", "confidence": 0.99, "reason": "Greeting\nAPPROVE wave"})
         with self.assertRaisesRegex(ValueError, "printable text"):
             parse_action_decision(raw, ALLOWED)
 
